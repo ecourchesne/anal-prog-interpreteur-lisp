@@ -1,0 +1,75 @@
+(printfn "--- arithmetique ---")
+(printfn (+ 2 3))
+(printfn (- 10 4))
+(printfn (* 3 4 5))
+(printfn (/ 11 5))
+(printfn (+ 1 (* 2 3)))
+
+(printfn "--- comparaisons ---")
+(printfn (> 3 4))
+(printfn (<= 4 5))
+(printfn (= 2 2))
+(printfn (/= 2 2))
+
+(printfn "--- if / when ---")
+(printfn (if (> 3 4) "true" "false"))
+(printfn (if (<= 4 5) 1 0))
+(printfn (if (> 3 4) "oui"))
+(when (<= 4 5) (printfn "Hello!") (printfn "World!"))
+(when (> 3 4) (printfn "Ne doit pas s'afficher"))
+
+(printfn "--- printf ---")
+(printf "Hello ")
+(printfn "World!")
+
+(printfn "--- variables ---")
+(let x 12)
+(printfn (+ x 2))
+(set x 20)
+(printfn (+ x 2))
+
+(printfn "--- fonctions ---")
+(defun double (x)
+  (+ x x))
+
+(defun quadruple (x)
+  (double (double x)))
+
+(printfn (quadruple 6))
+
+(defun dire-bonjour ()
+  (printfn "Bonjour!"))
+
+(dire-bonjour)
+
+(printfn "--- listes ---")
+(let liste (list 1 2 3))
+(printfn liste)
+(printfn (map double liste))
+(printfn (reduce + (list 2 4 6)))
+(printfn (reduce * (list 2 4 6)))
+
+(printfn "--- set global dans une fonction ---")
+(let value 0)
+
+(defun change-value (v)
+  (set value v))
+
+(change-value 12)
+(printfn value)
+
+(printfn "--- recursion ---")
+(defun fibo (n)
+  (if (<= n 2)
+      1
+      (+ (fibo (- n 2))
+         (fibo (- n 1)))))
+
+(printfn (fibo 6))
+
+(defun fact (n)
+  (if (<= n 2)
+      n
+      (* n (fact (- n 1)))))
+
+(printfn (fact 5))
