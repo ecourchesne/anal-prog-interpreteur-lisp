@@ -10,6 +10,14 @@ dotnet run -- exemple1.txt
 
 Sans fichier, il prend exemple1.txt par défaut.
 
+## Lancer les tests
+
+Depuis la racine du dépôt :
+
+```
+dotnet test
+```
+
 ## Structure
 
 L'ordre des fichiers dans le .fsproj est important : un fichier peut seulement utiliser ceux qui sont au-dessus.

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PseudoLisp.fsproj" />
+  <Project Path="tests/PseudoLisp.Tests.fsproj" />
+</Solution>
