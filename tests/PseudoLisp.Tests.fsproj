@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="TestHelpers.fs" />
+    <Compile Include="LectureTests.fs" />
+    <Compile Include="LexerTests.fs" />
+    <Compile Include="SExprTests.fs" />
+    <Compile Include="AstTests.fs" />
+    <Compile Include="InterpreterTests.fs" />
+    <Compile Include="CallTreeTests.fs" />
+    <Compile Include="AffichageTests.fs" />
+    <Compile Include="IntegrationTests.fs" />
+  </ItemGroup>
+
+  <Target Name="ExcludeEmptyTestFiles" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Compile Remove="@(Compile)" Condition="$([System.IO.File]::ReadAllText('%(Compile.FullPath)').Length) == 0" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="10.1.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../exemple1.txt" Link="JeuxEssai/exemple1.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../exemple2.txt" Link="JeuxEssai/exemple2.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../exemple3.txt" Link="JeuxEssai/exemple3.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../PseudoLisp.fsproj" />
+  </ItemGroup>
+
+</Project>
