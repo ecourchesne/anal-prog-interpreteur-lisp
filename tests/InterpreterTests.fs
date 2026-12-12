@@ -40,7 +40,8 @@ let ``evalue correctement les expressions imbriquees`` () =
 [<InlineData("(/= 3 3)", false)>]
 let ``evalue les comparaisons booleennes`` (source: string) (expected: bool) =
     let result, _ = evaluateLast source
-    Assert.Equal<Value>(if expected then ValueT else ValueNil, result)
+    let expectedValue = if expected then ValueT else ValueNil
+    Assert.Equal<Value>(expectedValue, result)
 
 /// Vérifie que la branche vraie d'un if est évaluée lorsque la condition vaut t.
 [<Fact>]

@@ -20,12 +20,15 @@
 
   <Target Name="ExcludeEmptyTestFiles" BeforeTargets="CoreCompile">
     <ItemGroup>
-      <Compile Remove="@(Compile)"
-               Condition="$([System.IO.File]::ReadAllText('%(Compile.FullPath)').Length) == 0" />
+      <Compile Remove="@(Compile)" Condition="$([System.IO.File]::ReadAllText('%(Compile.FullPath)').Length) == 0" />
     </ItemGroup>
   </Target>
 
   <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="10.1.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4">
