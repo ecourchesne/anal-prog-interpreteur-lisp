@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -12,6 +12,7 @@
     <Compile Include="Semantic.fs" />
     <Compile Include="Interpreter.fs" />
     <Compile Include="CallTree.fs" />
+    <Compile Include="PlantUml.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 
