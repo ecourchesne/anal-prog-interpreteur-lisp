@@ -2,6 +2,13 @@
 
 Interpréteur pour PseudoLisp fait en F#. Il exécute le programme, génère le PlantUML et affiche l'arbre d'appel.
 
+Membres de l'équipe : 
+    - Étienne Courchesne
+    - Angela Martel
+    - Félix Lefebvre
+    - Gabriel Esat
+    - Alexis Ossene
+
 ## Lancer le programme
 
 ```
@@ -32,7 +39,7 @@ L'ordre des fichiers dans le .fsproj est important : un fichier peut seulement u
 
 ## Ce qui est supporté
 
-list, + - * /, printf, printfn, < > <= >= = /=, if, when, defun, let, set, map, reduce
+list, + - \* /, printf, printfn, < > <= >= = /=, if, when, defun, let, set, map, reduce
 
 Les fonctions récursives fonctionnent aussi.
 
