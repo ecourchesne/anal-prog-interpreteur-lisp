@@ -14,6 +14,7 @@
     <Compile Include="AstTests.fs" />
     <Compile Include="InterpreterTests.fs" />
     <Compile Include="CallTreeTests.fs" />
+    <Compile Include="PlantUmlTests.fs" />
     <Compile Include="AffichageTests.fs" />
     <Compile Include="IntegrationTests.fs" />
   </ItemGroup>
