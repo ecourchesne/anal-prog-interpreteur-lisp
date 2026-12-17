@@ -482,3 +482,5 @@ $RECYCLE.BIN/
 *.swp
 
 Directory.Build.props
+diagramme.puml
+diagramme.png

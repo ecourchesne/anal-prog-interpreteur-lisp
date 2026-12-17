@@ -32,9 +32,11 @@ L'ordre des fichiers dans le .fsproj est important : un fichier peut seulement u
 - Streams.fs / Combinators.fs : repris du cours (PseudoForth)
 - Lexer.fs : texte -> tokens
 - Semantic.fs : tokens -> listes entre parenthèses (SExpr) -> AST (Instruction)
+- Purity.fs : détection des fonctions pures (bonus)
 - Interpreter.fs : exécute l'AST et construit l'arbre d'appel (CallNode)
 - CallTree.fs : affiche l'arbre d'appel
 - PlantUml.fs : génère le PlantUML
+- Png.fs : génère le PNG du diagramme (bonus)
 - Program.fs : point de départ
 
 ## Ce qui est supporté
@@ -42,6 +44,15 @@ L'ordre des fichiers dans le .fsproj est important : un fichier peut seulement u
 list, + - \* /, printf, printfn, < > <= >= = /=, if, when, defun, let, set, map, reduce
 
 Les fonctions récursives fonctionnent aussi.
+
+## BONUS 
+
+- Récursion : `exempleRec.txt`
+- Erreurs avec numéro de ligne : `exempleErreur.txt`
+- PNG automatique : `diagramme.png` est créé à chaque exécution (`--sans-png` pour l'éviter)
+- Fonctions pures : section affichée à la fin de la sortie
+
+Pas de support des macros.
 
 ## Limites
 

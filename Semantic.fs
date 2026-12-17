@@ -22,6 +22,7 @@ and Instruction = Scalar of ScalarType
                 | Set of string * Instruction
                 | If of Instruction * Instruction * Instruction
                 | When of Instruction * Instruction list
+                | Located of int * Instruction   // instruction + numéro de ligne (pour les messages d'erreur)
 
 // fonctions 
 let rec parseSExpr (stream: Stream<Token>) : SExpr * Stream<Token> =
@@ -76,3 +77,70 @@ let generateAst (tokens: Token seq) : Instruction list =
         | Some _ -> let sexpr, stream = parseSExpr stream
                     doGenerate (toInstruction sexpr :: acc) stream
     doGenerate [] (Streams.stream (List.ofSeq tokens))
+
+// ---- Version avec numéros de ligne (pour les messages d'erreur) ----
+// Même grammaire que ci-dessus, mais chaque liste et chaque identifiant est
+// enveloppé dans Located. Les fonctions sans lignes restent inchangées.
+
+type LSExpr = LAtom of Token * int
+            | LList of LSExpr list * int
+
+let rec parseLSExpr (stream: Stream<Token * int>) : LSExpr * Stream<Token * int> =
+    let token, stream = next stream
+    match token with
+    | Some (OpenParen, ligne) ->
+        let elements, stream = parseLElements ligne [] stream
+        LList (elements, ligne), stream
+    | Some (CloseParen, ligne) -> raise (ErreurPseudoLisp (ligne, "Parenthèse fermante inattendue."))
+    | Some (t, ligne) -> LAtom (t, ligne), stream
+    | None -> raise (ErreurPseudoLisp (0, "Fin du programme inattendue."))
+
+// ouverture = ligne de la parenthèse ouvrante, pour signaler une parenthèse manquante
+and parseLElements ouverture acc stream =
+    match peek stream with
+    | Some (CloseParen, _) -> List.rev acc, snd (next stream)
+    | None -> raise (ErreurPseudoLisp (ouverture, "Parenthèse fermante manquante."))
+    | _ ->
+        let element, stream = parseLSExpr stream
+        parseLElements ouverture (element :: acc) stream
+
+let paramNameL sexpr ligne =
+    match sexpr with
+    | LAtom (Ident name, _) -> name
+    | _ -> raise (ErreurPseudoLisp (ligne, "Nom de paramètre invalide."))
+
+let rec toInstructionL (sexpr: LSExpr) : Instruction =
+    match sexpr with
+    | LAtom (Ident id, ligne) -> Located (ligne, Variable id)
+    | LAtom (token, _) -> toInstruction (Atom token)
+    | LList (elements, ligne) ->
+        let instruction =
+            match elements with
+            | LAtom (Ident "defun", _) :: LAtom (Ident name, _) :: LList (parameters, _) :: body ->
+                Defun { FunctionName = name
+                        Parameters = List.map (fun p -> paramNameL p ligne) parameters
+                        Body = List.map toInstructionL body }
+            | [LAtom (Ident "let", _); LAtom (Ident name, _); value] ->
+                Let (name, toInstructionL value)
+            | [LAtom (Ident "set", _); LAtom (Ident name, _); value] ->
+                Set (name, toInstructionL value)
+            | [LAtom (Ident "if", _); cond; thenInstruction; elseInstruction] ->
+                If (toInstructionL cond, toInstructionL thenInstruction, toInstructionL elseInstruction)
+            | [LAtom (Ident "if", _); cond; thenInstruction] ->
+                If (toInstructionL cond, toInstructionL thenInstruction, Variable "nil")
+            | LAtom (Ident "when", _) :: cond :: body ->
+                When (toInstructionL cond, List.map toInstructionL body)
+            | LAtom (Ident name, _) :: args ->
+                Call (name, List.map toInstructionL args)
+            | _ -> raise (ErreurPseudoLisp (ligne, "Expression invalide."))
+        Located (ligne, instruction)
+
+// Comme generateAst, mais à partir de lexAvecLignes : les erreurs de syntaxe
+// et (via Interpreter) d'exécution portent un numéro de ligne.
+let generateAstAvecLignes (tokens: (Token * int) list) : Instruction list =
+    let rec doGenerate acc stream =
+        match peek stream with
+        | None -> List.rev acc
+        | Some _ -> let sexpr, stream = parseLSExpr stream
+                    doGenerate (toInstructionL sexpr :: acc) stream
+    doGenerate [] (Streams.stream tokens)

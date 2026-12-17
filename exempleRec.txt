@@ -1,0 +1,13 @@
+(defun fibo (n)
+  (if (<= n 2)
+      1
+      (+ (fibo (- n 2))
+         (fibo (- n 1)))))
+
+(defun fact (n)
+  (if (<= n 2)
+      n
+      (* n (fact (- n 1)))))
+
+(printfn (fibo 6))
+(printfn (fact 5))

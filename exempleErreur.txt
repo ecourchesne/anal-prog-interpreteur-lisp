@@ -1,0 +1,5 @@
+(defun double (x)
+  (+ x x))
+
+(printfn (double 4))
+(printfn (triple 4))

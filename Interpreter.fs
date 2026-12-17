@@ -72,6 +72,12 @@ let rec evaluate instruction (locals: Dictionary<string, Value>) (vm: VirtualMac
     | Scalar (ScalarInt i) -> ValueInt i
     | Scalar (ScalarText t) -> ValueText t
     | Variable name -> evaluateVariable name locals vm
+    | Located (ligne, interne) ->
+        // les erreurs reçoivent le numéro de ligne de l'instruction la plus profonde
+        try evaluate interne locals vm
+        with
+        | Lexer.ErreurPseudoLisp (_, _) -> reraise ()
+        | ex -> raise (Lexer.ErreurPseudoLisp (ligne, ex.Message))
     | Defun defun ->
         // on garde la fonction de côté, elle roule juste quand on l'appelle
         vm.Functions.[defun.FunctionName] <- defun

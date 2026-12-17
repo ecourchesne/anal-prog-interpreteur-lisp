@@ -61,6 +61,7 @@ let rec private collecterDansInstruction (instruction: Instruction) : DefunType 
     | When (cond, corps) ->
         collecterDansInstruction cond @ collecterDefuns corps
     | Call (_, args) -> collecterDefuns args
+    | Located (_, interne) -> collecterDansInstruction interne
     | Scalar _
     | Variable _ -> []
 
@@ -86,6 +87,7 @@ let private extraireVariablesLocales (parametres: Set<string>) (body: Instructio
             let courant = if Set.contains nom parametres then [] else [nom]
             courant @ visiter expr
         | Set (_, expr) -> visiter expr
+        | Located (_, interne) -> visiter interne
         | If (cond, alors, sinon) -> visiter cond @ visiter alors @ visiter sinon
         | When (cond, corps) -> visiter cond @ List.collect visiter corps
         | Call (_, args) -> List.collect visiter args
@@ -125,6 +127,7 @@ let private extraireAppels (fonctionsDeclarees: Set<string>) (parametres: Set<st
             let appelsCorps, _ = visiterListe scopeApresCond corps
             appelsCond @ appelsCorps, scopeApresCond
         | Defun _ -> [], scopeLocal
+        | Located (_, interne) -> visiter scopeLocal interne
 
     and visiterListe scope instructions =
         instructions

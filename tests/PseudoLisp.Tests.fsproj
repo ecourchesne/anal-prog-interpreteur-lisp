@@ -16,6 +16,8 @@
     <Compile Include="CallTreeTests.fs" />
     <Compile Include="PlantUmlTests.fs" />
     <Compile Include="AffichageTests.fs" />
+    <Compile Include="ErreursTests.fs" />
+    <Compile Include="PureteTests.fs" />
     <Compile Include="IntegrationTests.fs" />
   </ItemGroup>
 
