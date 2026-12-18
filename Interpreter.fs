@@ -92,7 +92,7 @@ let rec evaluate instruction (locals: Dictionary<string, Value>) (vm: VirtualMac
         let v = evaluate expression locals vm
         if locals.ContainsKey name then locals.[name] <- v
         elif vm.Globals.ContainsKey name then vm.Globals.[name] <- v
-        else failwithf "La variable %s existe pas." name
+        else failwithf "La variable %s n\'existe pas." name
         v
     | If (condition, thenInstruction, elseInstruction) ->
         // on roule juste la bonne branche, sinon la récursion arrête jamais
@@ -120,7 +120,7 @@ and evaluateVariable name (locals: Dictionary<string, Value>) (vm: VirtualMachin
     | _ when locals.ContainsKey name -> locals.[name]
     | _ when vm.Globals.ContainsKey name -> vm.Globals.[name]
     | _ when vm.Functions.ContainsKey name || List.contains name builtins -> ValueFunction name
-    | _ -> failwithf "La variable %s existe pas." name
+    | _ -> failwithf "La variable %s n\'existe pas." name
 
 // fait l'appel pis le note dans l'arbre
 // la liste vide sur la pile va ramasser les appels faits pendant celui-là
@@ -158,7 +158,7 @@ and executeCall name values (vm: VirtualMachine) =
     | "map" -> evaluateMap values vm
     | "reduce" -> evaluateReduce values vm
     | _ when vm.Functions.ContainsKey name -> callFunction vm.Functions.[name] values vm
-    | _ -> failwithf "La fonction %s existe pas." name
+    | _ -> failwithf "La fonction %s n\'existe pas." name
 
 // applique la fonction sur chaque élément
 // passe par evaluateCall pour que les appels soient dans l'arbre

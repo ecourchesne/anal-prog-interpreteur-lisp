@@ -2,12 +2,12 @@
 
 Interpréteur pour PseudoLisp fait en F#. Il exécute le programme, génère le PlantUML et affiche l'arbre d'appel.
 
-Membres de l'équipe : 
-    - Étienne Courchesne
-    - Angela Martel
-    - Félix Lefebvre
-    - Gabriel Esat
-    - Alexis Ossene
+Membres de l'équipe :  
+\- Étienne Courchesne  
+\- Angela Martel  
+\- Félix Lefebvre  
+\- Gabriel Esat  
+\- Alexis Ossene
 
 ## Lancer le programme
 
@@ -45,39 +45,51 @@ list, + - \* /, printf, printfn, < > <= >= = /=, if, when, defun, let, set, map,
 
 Les fonctions récursives fonctionnent aussi.
 
-## BONUS 
+## BONUS
 
-- Récursion : `exempleRec.txt` 
-Admet la récursion
-    Exemple:
-    Fibo(6) -> 8
-    Fact(5) ->120
-- Erreurs avec numéro de ligne : `exempleErreur.txt`
-Résultat : 
-  Détection d'erreur et ligne précisé
+- Récursion : `exempleRec.txt`  
+  Admet la récursion.  
+  Exemple:
+  
+  ```
+  Fibo(6) -> 8  
+  Fact(5) -> 120
+  ```
+  
+- Erreurs avec numéro de ligne : `exempleErreur.txt`  
+  Résultat :
+  
+  ```
+  Détection d'erreur et ligne précisée
+  ```
+  
+  Exemple :
+  
+  ```
+  Erreur à la ligne 5 : La fonction triple n'existe pas.
+  ```
+  
+- PNG automatique : `diagramme.png` est créé à chaque exécution (`--sans-png` pour l'éviter).
+  
+- Fonctions pures : section affichée à la fin de la sortie  
+  Résultat:  
+  Détection des fonctions pures et impures, affichage, modification globale, propagation de l'impureté et récursion.
+  
+  ```
     Exemple :
-    Erreur à la ligne 5 : La fonction triple existe pas.
-
-
-- PNG automatique : `diagramme.png` est créé à chaque exécution (`--sans-png` pour l'éviter)
-
-
-- Fonctions pures : section affichée à la fin de la sortie
-Résultat:
-        Détection des fonctions pures et impures, affichage, modification globale, propagation de l'impureté et récursion.
-
-        Exemple :
-        --- Fonctions pures ---
-            add-taxes : pure
-            calculate : pure
-        --- Fin des fonctions pures ---
+    --- Fonctions pures ---
+        add-taxes : pure
+        calculate : pure
+    --- Fin des fonctions pures ---
+  ```
+  
 
 Pas de support des macros.
 
 ## Limites
 
-- une fonction reçue en paramètre ne peut pas être appelée directement, seulement avec map ou reduce
-- reduce sur une liste vide fait planter le programme
+- Une fonction reçue en paramètre ne peut pas être appelée directement, seulement avec map ou reduce.
+- Reduce sur une liste vide fait planter le programme.
 
 ## Références
 

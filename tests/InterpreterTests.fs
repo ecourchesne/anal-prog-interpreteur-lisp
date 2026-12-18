@@ -113,7 +113,7 @@ let ``set modifie une variable existante`` () =
 [<Fact>]
 let ``set refuse une variable inexistante`` () =
     let error = Assert.ThrowsAny<Exception>(Action(fun () -> run "(set inconnu 3)" |> ignore))
-    Assert.Contains("variable inconnu existe pas", error.Message)
+    Assert.Contains("variable inconnu n\'existe pas", error.Message)
 
 /// Vérifie que les paramètres et variables let créés dans une fonction
 /// ne deviennent pas accidentellement des variables globales.
